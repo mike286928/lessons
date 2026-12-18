@@ -2,10 +2,11 @@
 #include <chrono>
 #include <cstdlib>
 #include <fstream>
+#include <iomanip>
 
 int main() {
     const int sizes[] = {10000, 100000};
-    const int sort_cnt = 11;
+    const int sort_cnt = 17;
     const char* names[] = {
         "Пузырёк классический",
         "Пузырёк с выходом без обменов",
@@ -17,7 +18,13 @@ int main() {
         "Выбором",
         "Вставками классическая",
         "Вставками с бинарным поиском",
-        "Шелла"
+        "Шелла",
+        "Быстрая (медиана трёх)",
+        "Слиянием",
+        "Пирамидальная",
+        "Introsort",
+        "MSD",
+        "LSD"
     };
 
     void (*sorts[])(int*, const int) = {
@@ -31,16 +38,16 @@ int main() {
         biv::selection_sort,
         biv::insertion_sort,
         biv::binary_insertion_sort,
-        biv::shell_sort
+        biv::shell_sort,
+        biv::quick_sort,
+        biv::merge_sort,
+        biv::heap_sort,
+        biv::intro_sort,
+        biv::msd_sort,
+        biv::lsd_sort
     };
 
-    std::ofstream report("results.md");
-    if (!report) {
-        return 1;
-    }
-    report << "# Результаты замеров\n\n";
-    report << "| Сортировка | Размер | Время, мс |\n";
-    report << "|---|---:|---:|\n";
+    double times[sort_cnt][2];
     std::srand(42);
     for (int size_number = 0; size_number < 2; size_number++) {
         const int size = sizes[size_number];
@@ -56,11 +63,25 @@ int main() {
             const auto start = std::chrono::steady_clock::now();
             sorts[sort_number](actual, size);
             const auto finish = std::chrono::steady_clock::now();
-            const double milliseconds = std::chrono::duration<double, std::milli>(finish - start).count();
-            report << "| " << names[sort_number] << " | " << size << " | " << milliseconds << " |\n";
+            times[sort_number][size_number] = std::chrono::duration<double, std::milli>(finish - start).count();
             delete[] actual;
         }
         delete[] original;
+    }
+
+    std::ofstream report("results.md");
+    if (!report) {
+        return 1;
+    }
+    report << "# Результаты замеров\n\n";
+    report << "Для каждого размера создавался один массив случайных чисел. Каждая сортировка получала его копию. "
+           << "Время копирования в замер не входило.\n\n";
+    report << "Каждая сортировка запускалась один раз. Время в таблице указано в миллисекундах.\n\n";
+    report << "| Сортировка | 10 000 элементов | 100 000 элементов |\n";
+    report << "|---|---:|---:|\n";
+    report << std::fixed << std::setprecision(3);
+    for (int i = 0; i < sort_cnt; ++i) {
+        report << "| " << names[i] << " | " << times[i][0] << " | " << times[i][1] << " |\n";
     }
 
     report.close();

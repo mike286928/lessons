@@ -12,4 +12,10 @@ namespace biv {
     void insertion_sort(int* arr, const int size);
     void binary_insertion_sort(int* arr, const int size);
     void shell_sort(int* arr, const int size);
+    void quick_sort(int* arr, const int size);
+    void merge_sort(int* arr, const int size);
+    void heap_sort(int* arr, const int size);
+    void intro_sort(int* arr, const int size);
+    void msd_sort(int* arr, const int size);
+    void lsd_sort(int* arr, const int size);
 }
