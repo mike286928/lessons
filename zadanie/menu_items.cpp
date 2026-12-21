@@ -53,7 +53,7 @@ const GMIKHAIL::MenuItem* const main_children[] = {
 };
 const int main_size = sizeof(main_children) / sizeof(main_children[0]);
 
-}  // namespace
+}
 
 const GMIKHAIL::MenuItem GMIKHAIL::DALNIY_VOSTOK = {
     "1 - Дальний Восток",

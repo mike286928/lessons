@@ -4,7 +4,6 @@ project(sort_cmake LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Полезный ключик для тех, кто использует Visual Studio.
 set(CMAKE_SUPPRESS_REGENERATION true)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
