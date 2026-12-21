@@ -17,15 +17,15 @@ endif()
 
 set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-add_subdirectory(../lib/googletest "${CMAKE_BINARY_DIR}/googletest")
+add_subdirectory(lib/googletest "${CMAKE_BINARY_DIR}/googletest")
 
 set(SORT_LIB sort)
 enable_testing()
-add_subdirectory(sort)
-add_subdirectory(test)
+add_subdirectory(src/sort)
+add_subdirectory(src/test)
 
 set(SOURCES
-	main.cpp
+	src/main.cpp
 )
 
 add_executable(main ${SOURCES})
