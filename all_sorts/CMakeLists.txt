@@ -20,15 +20,4 @@ add_subdirectory(lib/googletest "${CMAKE_BINARY_DIR}/googletest")
 
 set(SORT_LIB sort)
 enable_testing()
-add_subdirectory(src/sort)
-add_subdirectory(src/test)
-
-set(SOURCES
-	src/main.cpp
-)
-
-add_executable(main ${SOURCES})
-
-target_link_libraries(main
-	${SORT_LIB}
-)
+add_subdirectory(src)
